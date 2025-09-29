@@ -1,49 +1,230 @@
-# Getting Started with Create React App
+# 🎮 Balatro Multijugador - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend React para el juego de cartas Balatro multijugador en tiempo real.
 
-## Available Scripts
+## 🏗️ Arquitectura
 
-In the project directory, you can run:
+Este frontend implementa la arquitectura de **latencia mínima** descrita en la guía del backend:
 
-### `npm start`
+### ⚡ Características Principales
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Cache Local**: Cartas y reglas cacheadas para cálculos instantáneos
+- **Optimistic Updates**: Feedback inmediato en la UI sin esperar el servidor
+- **WebSocket**: Comunicación en tiempo real solo para eventos críticos
+- **Reconciliación**: El servidor siempre tiene la última palabra
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🎯 Flujo de Trabajo
 
-### `npm test`
+1. **Inicialización**: Carga configuración del servidor y la cachea localmente
+2. **Gameplay**: Toda la interacción es local (0ms de latencia)
+3. **Sincronización**: Solo al final de ronda se comunica con el servidor
+4. **Reconciliación**: Cualquier diferencia se resuelve a favor del servidor
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Instalación y Uso
 
-### `npm run build`
+### Prerrequisitos
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 16+ 
+- npm o yarn
+- Servidor backend ejecutándose en `localhost:8080`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Instalación
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+# Instalar dependencias
+npm install
 
-### `npm run eject`
+# Configurar variables de entorno (opcional)
+cp .env.example .env
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Desarrollo
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+# Iniciar en modo desarrollo
+npm start
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# La aplicación se abrirá en http://localhost:3000
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Producción
 
-## Learn More
+```bash
+# Crear build de producción
+npm run build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Servir archivos estáticos
+npm install -g serve
+serve -s build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🛠️ Configuración
+
+### Variables de Entorno
+
+Crea un archivo `.env` con:
+
+```env
+REACT_APP_API_URL=http://localhost:8080
+REACT_APP_WS_URL=ws://localhost:8080/game
+```
+
+Para producción, cambia las URLs por tu servidor real.
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── components/          # Componentes UI
+│   ├── Card.js         # Componente de carta individual
+│   ├── GameBoard.js    # Tablero principal del juego
+│   └── ConnectionLobby.js # Lobby y conexión
+├── services/           # Lógica de negocio
+│   ├── GameConfigService.js    # Cache de configuración
+│   ├── BalatroGameEngine.js    # Motor de juego local
+│   ├── WebSocketManager.js     # Manejo de WebSocket
+│   └── GameStateManager.js     # Estado global (Zustand)
+├── constants/          # Constantes del juego
+│   └── gameConstants.js
+├── utils/             # Utilidades
+├── hooks/             # Hooks personalizados
+└── App.js             # Componente principal
+```
+
+## 🎮 Cómo Jugar
+
+### 1. Conectar al Servidor
+- La aplicación se conectará automáticamente al servidor
+- Si no hay conexión, se mostrará un error con instrucciones
+
+### 2. Unirse a una Sala
+- Ingresa tu nombre de jugador
+- Crea una nueva sala o únete a una existente con su ID
+- Espera a que otros jugadores se unan
+
+### 3. Marcar como Listo
+- Todos los jugadores deben marcar como "Listo"
+- El juego comenzará automáticamente
+
+### 4. Jugar
+- Selecciona cartas haciendo clic en ellas
+- Usa "Jugar Mano" para jugar las cartas seleccionadas
+- Usa "Descartar" para descartar cartas y obtener nuevas
+- Alcanza el objetivo de chips para ganar la ronda
+
+## 🔧 Desarrollo
+
+### Servicios Principales
+
+#### GameConfigService
+- Maneja el cache local de cartas, tipos de manos y reglas
+- Carga datos del servidor una sola vez al iniciar
+- Proporciona acceso instantáneo a la configuración
+
+#### BalatroGameEngine
+- Calcula scores de manos instantáneamente usando el cache
+- Valida jugadas sin latencia
+- Simula resultados para optimistic updates
+
+#### WebSocketManager
+- Maneja conexión, reconexión y heartbeat
+- Cola de mensajes para casos de desconexión
+- Emite eventos a los componentes
+
+#### GameStateManager (Zustand)
+- Estado global de la aplicación
+- Optimistic updates con reconciliación
+- Hooks para componentes
+
+### Debug Mode
+
+En desarrollo, hay un panel de debug disponible:
+- Botón "🐛 Debug" en la esquina superior derecha
+- Muestra estado actual, logs, y controles de debug
+- Permite limpiar cache y reiniciar
+
+### Testing Local
+
+Para probar localmente sin servidor:
+1. El GameConfigService tiene datos por defecto
+2. El WebSocket mostrará error de conexión pero el juego funcionará en modo local
+3. Usa el panel de debug para simular diferentes estados
+
+## 🎯 Próximas Características
+
+- [ ] Implementar componente de Tienda
+- [ ] Añadir animaciones de cartas con CSS/JS
+- [ ] Integrar animaciones de Godot
+- [ ] Mejoras de UI/UX
+- [ ] Sistema de chat entre jugadores
+- [ ] Historial de partidas
+- [ ] Diferentes modos de juego
+
+## 🐛 Troubleshooting
+
+### Error de Conexión WebSocket
+- Verifica que el servidor backend esté ejecutándose
+- Revisa las URLs en el archivo `.env`
+- Comprueba firewall/antivirus
+
+### Cartas no se Cargan
+- Limpia el cache del navegador
+- Usa el botón "🗑️ Limpiar Cache" en debug mode
+- Verifica que el endpoint `/api/game/config` responda
+
+### Performance Issues
+- El juego debe correr a 60fps sin lag
+- Si hay problemas, revisa la consola del navegador
+- Considera reducir animaciones CSS en dispositivos lentos
+
+## 📚 Documentación Técnica
+
+### Comunicación con Backend
+
+El frontend se comunica con el backend principalmente a través de:
+
+1. **HTTP REST** (una sola vez al iniciar):
+   ```
+   GET /api/game/config
+   ```
+
+2. **WebSocket** (eventos críticos):
+   ```
+   ws://localhost:8080/game
+   ```
+
+### Eventos WebSocket
+
+**Enviados por Frontend:**
+- `JOIN_ROOM` - Unirse a sala
+- `PLAYER_READY` - Marcar como listo
+- `END_ROUND` - Resultado de ronda
+- `SHOP_PURCHASE` - Compras en tienda
+
+**Recibidos del Backend:**
+- `PLAYER_JOINED/LEFT` - Cambios de jugadores
+- `ROUND_ENDED` - Reconciliación de estado
+- `GAME_STATE` - Estado actual del juego
+
+### Cache Local
+
+Los datos se almacenan en `localStorage`:
+- `balatro_cards` - Configuración de cartas
+- `balatro_handTypes` - Tipos de manos y puntuación
+- `balatro_rules` - Reglas del juego
+- `balatro_config_version` - Timestamp de cache
+
+## 🤝 Contribuir
+
+1. Fork del repositorio
+2. Crea una rama para tu feature: `git checkout -b feature/mi-feature`
+3. Commit tus cambios: `git commit -am 'Añadir mi feature'`
+4. Push a la rama: `git push origin feature/mi-feature`
+5. Crea un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia MIT. Ver `LICENSE` para más detalles.
 
 ### Code Splitting
 

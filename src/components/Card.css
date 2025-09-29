@@ -1,0 +1,172 @@
+.card {
+  width: 80px;
+  height: 112px;
+  background: white;
+  border: 2px solid #333;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+  border-color: #4CAF50;
+  background: #f0f8f0;
+  transform: translateY(-8px);
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+}
+
+.card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card.disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 4px;
+}
+
+.card-rank-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.card-rank-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+.card-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suit-large {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.rank {
+  font-family: 'Arial', sans-serif;
+}
+
+.suit {
+  font-family: 'Arial', sans-serif;
+}
+
+.red {
+  color: #e53e3e;
+}
+
+.black {
+  color: #2d3748;
+}
+
+.card-stats {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  font-size: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.chip-value {
+  background: #4299e1;
+  color: white;
+  border-radius: 2px;
+  padding: 1px 3px;
+  font-weight: bold;
+}
+
+.multiplier-value {
+  background: #ed8936;
+  color: white;
+  border-radius: 2px;
+  padding: 1px 3px;
+  font-weight: bold;
+}
+
+.selection-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(76, 175, 80, 0.2);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Animaciones para cartas jugadas */
+.card.played {
+  animation: cardPlayed 0.6s ease-out forwards;
+}
+
+@keyframes cardPlayed {
+  0% {
+    transform: translateY(-8px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+    box-shadow: 0 8px 16px rgba(76, 175, 80, 0.4);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 60px;
+    height: 84px;
+  }
+  
+  .card-rank-top,
+  .card-rank-bottom {
+    font-size: 10px;
+  }
+  
+  .suit-large {
+    font-size: 18px;
+  }
+  
+  .card-stats {
+    font-size: 6px;
+  }
+}

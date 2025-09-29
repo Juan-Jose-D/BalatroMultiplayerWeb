@@ -1,0 +1,305 @@
+.game-board {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.player-stats,
+.actions-remaining {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.round-info {
+  text-align: center;
+}
+
+.round-info h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #ffd700;
+}
+
+.phase-indicator {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* Score Display */
+.score-display {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.current-score {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+}
+
+.score-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-section.total {
+  background: rgba(255, 215, 0, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #ffd700;
+}
+
+.score-label {
+  font-size: 12px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hand-type {
+  font-size: 16px;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.chips-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4299e1;
+}
+
+.multiplier-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ed8936;
+}
+
+.total-score {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+/* Hand Area */
+.hand-area {
+  margin-bottom: 30px;
+}
+
+.hand-area h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffd700;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  min-height: 140px;
+  align-items: center;
+}
+
+/* Game Controls */
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.play-button,
+.discard-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 180px;
+}
+
+.play-button {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+}
+
+.play-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #45a049, #3d8b40);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.discard-button {
+  background: linear-gradient(135deg, #f44336, #e53935);
+  color: white;
+}
+
+.discard-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e53935, #d32f2f);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+}
+
+.play-button:disabled,
+.discard-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Last Played */
+.last-played {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.last-played h4 {
+  margin: 0 0 10px 0;
+  color: #ffd700;
+}
+
+.last-play-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-weight: bold;
+}
+
+/* Progress Bar */
+.progress-bar {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.progress-label {
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.progress-track {
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #ffd700);
+  transition: width 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-board {
+    padding: 10px;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .player-stats,
+  .actions-remaining {
+    gap: 15px;
+  }
+  
+  .current-score {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .score-section {
+    flex-direction: row;
+    gap: 12px;
+  }
+  
+  .cards-container {
+    gap: 4px;
+    padding: 10px;
+  }
+  
+  .game-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .play-button,
+  .discard-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-value {
+    font-size: 16px;
+  }
+  
+  .chips-value,
+  .multiplier-value {
+    font-size: 18px;
+  }
+  
+  .total-score {
+    font-size: 20px;
+  }
+}
